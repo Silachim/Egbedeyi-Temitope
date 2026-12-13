@@ -1,0 +1,6 @@
+# Generated local review artifacts, never publish these.
+.publication-sync/
+src/data/publicationsAuto.json.tmp
+.env
+.env.local
+.env.*.local

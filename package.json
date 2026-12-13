@@ -7,10 +7,13 @@
     "blog:new": "node scripts/create-blog-post.mjs",
     "blog:validate": "node scripts/validate-blog-content.mjs",
     "dev": "npm run blog:validate && vite",
-    "build": "npm run blog:validate && vite build && node scripts/generate-discovery-pages.mjs",
+    "build": "npm run blog:validate && vite build && node scripts/generate-discovery-pages.mjs && node scripts/publications/marker.mjs",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "publications:check": "node scripts/sync-publications.mjs --dry-run",
+    "publications:sync": "node scripts/sync-publications.mjs --apply",
+    "publications:test": "node --test tests/publications-sync.test.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "6.1.1",

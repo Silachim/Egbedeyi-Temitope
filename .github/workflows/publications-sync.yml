@@ -1,0 +1,170 @@
+name: Publication synchronization
+
+on:
+  schedule:
+    - cron: '23 12 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Check and test without publishing'
+        type: boolean
+        default: true
+
+# Prevent overlapping scheduled/manual syncs. Existing manual npm deploy remains available.
+concurrency:
+  group: publication-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      publish: ${{ steps.policy.outputs.publish }}
+      changed: ${{ steps.policy.outputs.changed }}
+      source_sha: ${{ steps.policy.outputs.source_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run publications:test
+      - name: Discover and prepare validated changes in temporary checkout
+        env:
+          ORCID_READ_TOKEN: ${{ secrets.ORCID_READ_TOKEN }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          CROSSREF_MAILTO: ${{ vars.CROSSREF_MAILTO }}
+        run: npm run publications:sync
+      - name: Build and verify production site
+        run: |
+          npm run build
+          node scripts/verify-production-readiness.mjs
+          test "$(tr -d '\r\n' < dist/CNAME)" = egbedeyitemitope.com
+          test -f dist/publication-sync-version.txt
+          touch dist/.nojekyll
+      - name: Determine publication policy
+        id: policy
+        env:
+          AUTO_DEPLOY: ${{ vars.PUBLICATIONS_AUTO_DEPLOY }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          echo "source_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          changed=false
+          if ! git diff --quiet -- src/data/publicationsAuto.json; then changed=true; fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          publish=false
+          if [ "$AUTO_DEPLOY" = "true" ] && [ "$DRY_RUN" != "true" ]; then
+            publish=true
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+          echo "Publishing enabled for this run: $publish" >> "$GITHUB_STEP_SUMMARY"
+          node - <<'JS' >> "$GITHUB_STEP_SUMMARY"
+          const r=require('./.publication-sync/report.json');
+          console.log('New: '+r.added.length+' · Updated: '+r.updated.length+' · Needs review: '+r.review.length+' · Curated metadata notes: '+r.metadataNotes.length);
+          for(const [name,s] of Object.entries(r.sources))console.log('- '+name+': '+(s.ok?'OK':'Unavailable'));
+          console.log('See the publication-review artifact for details.');
+          JS
+      - name: Save check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publication-review
+          path: .publication-sync/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Save tested release
+        if: steps.policy.outputs.publish == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: publication-release
+          path: |
+            src/data/publicationsAuto.json
+            dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    if: needs.check.outputs.publish == 'true'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Remove old tracked build output before extracting the tested release
+        run: rm -rf dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: publication-release
+          path: .
+      - name: Commit generated data and deploy tested build
+        env:
+          SOURCE_SHA: ${{ needs.check.outputs.source_sha }}
+          PAGES_DEPLOY_TOKEN: ${{ secrets.PAGES_DEPLOY_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$PAGES_DEPLOY_TOKEN" ]; then
+            echo "::error::Set the repository-scoped PAGES_DEPLOY_TOKEN secret before enabling automatic publishing."
+            exit 1
+          fi
+          git fetch origin refs/heads/main:refs/remotes/origin/main refs/heads/gh-pages:refs/remotes/origin/gh-pages
+          if [ "$(git rev-parse origin/main)" != "$SOURCE_SHA" ] || [ "$(git rev-parse HEAD)" != "$SOURCE_SHA" ]; then
+            echo "::error::Main changed during preparation; run again on the latest version."
+            exit 1
+          fi
+          expected="$(sha256sum src/data/publicationsAuto.json | cut -d ' ' -f 1)"
+          test "$(cat dist/publication-sync-version.txt)" = "$expected"
+          test "$(tr -d '\r\n' < dist/CNAME)" = egbedeyitemitope.com
+          test -f dist/index.html
+          test -f dist/.nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- src/data/publicationsAuto.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: synchronize verified publications"
+            git push origin HEAD:main
+          fi
+          # If the same snapshot is already live on the publishing branch, no deploy is needed.
+          # Use the actual remote tracking ref, not FETCH_HEAD (which may contain several refs).
+          pages_sha="$(git rev-parse origin/gh-pages)"
+          deployed="$(git show "$pages_sha:publication-sync-version.txt" 2>/dev/null || true)"
+          if [ "$deployed" = "$expected" ]; then
+            echo "Publication snapshot already present on gh-pages."
+            exit 0
+          fi
+          # Check out the existing publishing branch and replace only its generated output.
+          # Normal, non-forced push protects a concurrent manual deployment.
+          release="$(mktemp -d)"
+          git worktree add --detach "$release" "$pages_sha"
+          # Preserve Pages custom domain via the checked CNAME from the verified dist.
+          rsync -a --delete --exclude='.git' dist/ "$release/"
+          git -C "$release" add -A
+          if git -C "$release" diff --cached --quiet; then exit 0; fi
+          git -C "$release" commit -m "Publish verified publication updates"
+          current_main="$(git ls-remote origin refs/heads/main | cut -f1)"
+          test "$current_main" = "$(git rev-parse HEAD)"
+          # Override checkout's job token only for the publication branch push.
+          # A user PAT is required because GITHUB_TOKEN pushes do not trigger Pages.
+          auth="$(printf 'x-access-token:%s' "$PAGES_DEPLOY_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          git -C "$release" \
+            -c http.https://github.com/.extraheader= \
+            -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
+            push origin HEAD:refs/heads/gh-pages
+          echo "Verified snapshot pushed to gh-pages. Check the Pages deployment run."
