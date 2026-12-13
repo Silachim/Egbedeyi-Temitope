@@ -3,6 +3,7 @@ import {
   publications,
   publicationThemes,
   publicationTypes,
+  publicationSyncUpdatedAt,
   scholarSearchUrl,
   getFeaturedByType,
 } from '../data/publicationsData.js'
@@ -31,7 +32,12 @@ function PublicationMeta({ publication }) {
       <em>{publication.venue}</em>
       {publication.volumeIssuePages && <span>{publication.volumeIssuePages}</span>}
       {publication.publisher && <span>{publication.publisher}</span>}
-      {publication.doi && <span>DOI: {publication.doi}</span>}
+      {publication.doi && (
+        <span>
+          {publication.doiScope === 'proceedings-volume' ? 'Proceedings DOI: ' : 'DOI: '}
+          {publication.doi}
+        </span>
+      )}
     </div>
   )
 }
@@ -56,7 +62,7 @@ function FeaturedCard({ publication, index }) {
         rel="noopener noreferrer"
         className="pub-text-link"
       >
-        {publication.articleUrl ? 'View publication' : 'Find on Scholar'} <ExternalArrow />
+        {publication.articleUrl ? (publication.doiScope === 'proceedings-volume' ? 'View proceedings' : 'View publication') : 'Find on Scholar'} <ExternalArrow />
       </a>
     </article>
   )
@@ -84,7 +90,7 @@ function PublicationRecord({ publication, index }) {
           ))}
         </div>
 
-        {open && (
+        {open && publication.abstract && (
           <div className="pub-record__abstract" id={`${publication.id}-abstract`}>
             <p className="pub-label">Abstract / Summary</p>
             <p>{publication.abstract}</p>
@@ -92,7 +98,7 @@ function PublicationRecord({ publication, index }) {
         )}
 
         <div className="pub-record__actions">
-          <button
+          {publication.abstract && <button
             type="button"
             className="pub-link-button"
             aria-expanded={open}
@@ -100,7 +106,7 @@ function PublicationRecord({ publication, index }) {
             onClick={() => setOpen((value) => !value)}
           >
             {open ? 'Hide abstract' : 'Read abstract'}
-          </button>
+          </button>}
 
           <a
             href={publication.articleUrl || scholarSearchUrl(publication.title)}
@@ -108,7 +114,7 @@ function PublicationRecord({ publication, index }) {
             rel="noopener noreferrer"
             className="pub-text-link"
           >
-            {publication.articleUrl ? 'View publication' : 'Find on Scholar'} <ExternalArrow />
+            {publication.articleUrl ? (publication.doiScope === 'proceedings-volume' ? 'View proceedings' : 'View publication') : 'Find on Scholar'} <ExternalArrow />
           </a>
         </div>
       </div>
@@ -214,7 +220,7 @@ export default function Publications() {
             </div>
             <p>
               Featured scholarship is separated by outlet so journal articles and
-              peer-reviewed conference proceedings can be read as distinct forms of scholarly output.
+              conference proceedings can be read as distinct forms of scholarly output.
             </p>
           </div>
 
@@ -305,6 +311,9 @@ export default function Publications() {
             <p>
               Showing <strong>{filtered.length}</strong> of <strong>{publications.length}</strong> records
             </p>
+            {publicationSyncUpdatedAt && (
+              <p>Indexed publication data updated {publicationSyncUpdatedAt}.</p>
+            )}
           </div>
 
           {filtered.length ? (

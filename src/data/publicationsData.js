@@ -1,3 +1,6 @@
+import publicationAuto from './publicationsAuto.json' with { type: 'json' }
+import { mergePublications } from './publicationIdentity.js'
+
 export const publicationTypes = [
   "All",
   "Journal Articles",
@@ -17,7 +20,7 @@ export const publicationThemes = [
   "Child Development & Rights",
 ]
 
-export const publications = [
+export const curatedPublications = [
   {
     id: "kosko-gill-egbedeyi-2026-spatial-structuring",
     title: "Third Grade Students’ Spatial Structuring of Arrays: A Constructive Replication with Eye-Tracking Data",
@@ -274,6 +277,74 @@ export const publications = [
       "Examines parents’ awareness of the economic and social benefits associated with inclusive lower-primary education.",
   },
   {
+    id: "egbedeyi-kosko-2026-multiplication-algorithms-errors",
+    title: "Fifth–Sixth Grade Students’ Algorithm Use, Responses, and Errors in Multi-Digit Multiplication",
+    year: 2026,
+    type: "Conference Proceedings",
+    subtype: "Peer-Reviewed Conference Proceeding",
+    themes: ["Multiplicative Reasoning"],
+    authors: [
+      { name: "Egbedeyi, T. F.", self: true },
+      { name: "Kosko, K. W." },
+    ],
+    venue:
+      "Proceedings of the Forty-Eighth Annual Meeting of the North American Chapter of the International Group for the Psychology of Mathematics Education",
+    volumeIssuePages: "pp. 609–613",
+    publisher: "Brigham Young University",
+    doi: "10.51272/pmena.48.2026",
+    doiScope: "proceedings-volume",
+    articleUrl: "",
+    abstract: "",
+  },
+  {
+    id: "kosko-egbedeyi-wang-gill-2026-decimal-multiplication",
+    title: "Students’ Multiplicative Reasoning in Decimal Multiplication",
+    year: 2026,
+    type: "Conference Proceedings",
+    subtype: "Peer-Reviewed Conference Proceeding",
+    themes: ["Multiplicative Reasoning"],
+    authors: [
+      { name: "Kosko, K. W." },
+      { name: "Egbedeyi, T.", self: true },
+      { name: "Wang, J." },
+      { name: "Gill, S." },
+    ],
+    venue:
+      "Proceedings of the Forty-Eighth Annual Meeting of the North American Chapter of the International Group for the Psychology of Mathematics Education",
+    volumeIssuePages: "pp. 586–594",
+    publisher: "Brigham Young University",
+    doi: "10.51272/pmena.48.2026",
+    doiScope: "proceedings-volume",
+    articleUrl: "",
+    abstract: "",
+  },
+  {
+    id: "zolfaghari-et-al-egbedeyi-2026-kindergarten-robotics",
+    title: "Enhancing Kindergarten Spatial Reasoning through Robotics Integration",
+    year: 2026,
+    type: "Conference Proceedings",
+    subtype: "Peer-Reviewed Conference Proceeding",
+    themes: ["Spatial Reasoning", "Technology & Noticing", "Early Childhood Education"],
+    authors: [
+      { name: "Zolfaghari, M." },
+      { name: "Oyewole, P." },
+      { name: "Miller-Marsh, M." },
+      { name: "Kratcoski, A." },
+      { name: "Stoll, J." },
+      { name: "Olalowo, I." },
+      { name: "McNeal, T." },
+      { name: "Egbedeyi, T.", self: true },
+    ],
+    venue:
+      "Proceedings of the Forty-Eighth Annual Meeting of the North American Chapter of the International Group for the Psychology of Mathematics Education",
+    volumeIssuePages: "pp. 1797–1801",
+    publisher: "Brigham Young University",
+    doi: "10.51272/pmena.48.2026",
+    doiScope: "proceedings-volume",
+    articleUrl: "",
+    abstract: "",
+  },
+  {
     id: "kosko-egbedeyi-gill-2025-division-multiplication",
     title: "Children’s Multi-Digit Division & Multiplication Strategies",
     year: 2025,
@@ -290,6 +361,7 @@ export const publications = [
     volumeIssuePages: "pp. 1584–1585",
     publisher: "Pennsylvania State University",
     doi: "10.51272/pmena.47.2025",
+    doiScope: "proceedings-volume",
     articleUrl: "https://doi.org/10.51272/pmena.47.2025",
     abstract:
       "Examines children’s strategies in multi-digit division and multiplication and what those strategies reveal about developing multiplicative reasoning.",
@@ -310,6 +382,7 @@ export const publications = [
     volumeIssuePages: "pp. 1551–1555",
     publisher: "Pennsylvania State University",
     doi: "10.51272/pmena.47.2025",
+    doiScope: "proceedings-volume",
     articleUrl: "https://doi.org/10.51272/pmena.47.2025",
     abstract:
       "Examines the algorithms used by students when solving multi-digit multiplication and what those choices reveal about strategy use and mathematical understanding.",
@@ -330,6 +403,7 @@ export const publications = [
     volumeIssuePages: "pp. 1100–1101",
     publisher: "Pennsylvania State University",
     doi: "10.51272/pmena.47.2025",
+    doiScope: "proceedings-volume",
     articleUrl: "https://doi.org/10.51272/pmena.47.2025",
     abstract:
       "Explores indigenous pedagogies as sources of hope, belonging, and culturally grounded early mathematics learning in African contexts.",
@@ -392,6 +466,9 @@ export const publications = [
       "Explores preservice teachers’ embodied noticing of students’ fraction-division reasoning.",
   },
 ]
+
+export const publications = mergePublications(curatedPublications, publicationAuto.records)
+export const publicationSyncUpdatedAt = publicationAuto.updatedAt
 
 export function scholarSearchUrl(title) {
   return `https://scholar.google.com/scholar?q=${encodeURIComponent(title)}`
