@@ -1,0 +1,27 @@
+export const categories = [
+ ['education', 'Educational Technology & Digital Assessment'],
+ ['research', 'Research Intelligence & Knowledge Management'],
+ ['community', 'Civic & Community Innovation'],
+ ['business', 'Business & Productivity'],
+ ['client', 'Client Projects'],
+ ['other', 'Additional Digital Applications'],
+]
+// Only approved public descriptions belong in this client-side file.
+// Add URLs and screenshots only after confirming permission to share.
+export const projects = [
+ {id:'reasonrush', category:'education', title:'ReasonRush', year:2026, status:'Developed', access:'linked', url:'https://reasonrush.vercel.app/', featured:true, description:'Interactive mathematics learning application designed to support mathematical reasoning and problem-solving.', audience:'Mathematics learners and educators', features:['Interactive mathematics activities','Problem-solving']},
+ {id:'multiply-quest', category:'education', title:'Multiply Quest: Race Home', year:2026, status:'Published', access:'linked', url:'https://multiplyquestracehome.com', featured:true, description:'Gamified mathematics application integrating mental computation, multiplication, strategic decision-making, and board-game mechanics.', audience:'Mathematics learners', features:['Mental computation','Multiplication','Game-based learning']},
+ {id:'celpip', category:'education', title:'CELPIP Preparation Centre', year:2026, status:'In development · Version 2.0', access:'unreleased', image:'/assets/images/creative-works/celpip-dashboard.png', imageAlt:'CELPIP Preparation Centre dashboard showing learning, practice, examination and feedback navigation', description:'Language-learning and assessment preparation platform designed to integrate listening, reading, writing, speaking, simulated assessments, and performance feedback.', audience:'Language learners preparing for CELPIP', features:['Four language skills','Multimodal practice','Assessment feedback']},
+ {id:'multiplication-mastery', category:'education', title:'International Multiplication Mastery Game', status:'In development', access:'linked', url:'https://silachim.github.io/multiplymaster/', description:'A multiplication mastery game designed for students in Grades 4–6.', audience:'Grades 4–6', features:['Multiplication practice']},
+ {id:'ircis', category:'research', title:'IRCIS–ScholarlyTrack', year:2026, status:'Development status to confirm', access:'linked', url:'https://spectral-track-academic-path.base44.app', featured:true, description:'International research intelligence platform designed to organize information on researchers, institutions, funding, and research careers across universities and the wider research ecosystem.', audience:'Researchers and research professionals', features:['Research disciplines','Geographical classifications','Cross-sector appointments']},
+ {id:'echonotes', category:'research', title:'Noted Second Brain (formerly EchoNotes)', year:2026, status:'Published', access:'linked', url:'https://notedsecondbrain.netlify.app', description:'Digital knowledge management and productivity application designed to support information capture and organization.', audience:'Knowledge workers and general users', features:['Information capture','Organization']},
+ {id:'manifesto-ng',category:'community',title:'Manifesto NG',status:'Hosted; development status to confirm',access:'linked',url:'https://manifesto-ng.netlify.app',description:'Independent civic education platform for comparing presidential manifestos, public records and policy commitments.'},
+ {id:'engagepass',category:'community',title:'EngagePass',status:'Hosted; development status to confirm',access:'linked',url:'https://engagepass-events.sparsemole65.chatgpt.site/',description:'Event check-in and participant engagement platform supporting registration and interactive polling.'},
+ {id:'naija-trivia',category:'community',title:'Naija Trivia',status:'Development status to confirm',access:'linked',url:'https://silachim.github.io/nigeria-trivia/',description:'A trivia application focused on Nigerian knowledge and culture.'},
+ {id:'qraft',category:'business',title:'Qraft',status:'Development status to confirm',access:'linked',url:'https://qraft-sigma.vercel.app/',description:'QR code generation tool.'},
+ {id:'business-card',category:'business',title:'Digital Business Card Maker',status:'Development status to confirm',access:'linked',url:'https://podigitalbusinesscard.netlify.app',description:'A tool for creating digital business cards.'},
+ {id:'proofledger',category:'business',title:'ProofLedger',status:'Development status to confirm',access:'linked',url:'https://proofledger-zeta.vercel.app/',description:'An e-commerce platform.'},
+ {id:'last-signal',category:'other',title:'The Last Signal',status:'Development status to confirm',access:'linked',url:'https://signal-path-plan.base44.app',description:'A digital game.'},
+ {id:'little-moments',category:'other',title:'Little Moments',status:'Development status to confirm',access:'linked',url:'https://little-moments-nest.base44.app',description:'A lifestyle application.'},
+ {id:'silas-kitchen',category:'client',title:'Silas Kitchen & More',status:'Developed for a client',access:'linked',url:'https://www.silaskitchenandmore.com/index.html',description:'A website developed for another business owner. Listed as client work, not an independently owned application.'},
+]
