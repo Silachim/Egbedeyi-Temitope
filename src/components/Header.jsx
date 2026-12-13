@@ -6,6 +6,7 @@ const links = [
   ['publications', 'Publications'],
   ['impact', 'Impact'],
   ['cv', 'CV & Service'],
+  ['creative-works', 'Creative Works'],
   ['blog', 'Blog & Media'],
   ['contact', 'Contact'],
 ]

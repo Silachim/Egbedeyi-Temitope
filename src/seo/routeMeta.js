@@ -32,6 +32,11 @@ export const routeMeta = {
     description:
       'Academic experience, awards, peer review, leadership, mentoring, professional memberships, and service of Temitope F. Egbedeyi.',
   },
+   'creative-works': {
+    title: 'Creative Works & Digital Innovations | Temitope F. Egbedeyi',
+    description:
+      'Explore digital applications, educational games, research intelligence tools, civic education platforms, productivity solutions, and AI-assisted innovations developed by Temitope F. Egbedeyi.',
+  }, 
   blog: {
     title: 'Blog | Mathematics Education, Childhood & Research | Temitope F. Egbedeyi',
     description:

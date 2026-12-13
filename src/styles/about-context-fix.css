@@ -1,0 +1,75 @@
+
+/* About page: Research Across Contexts */
+
+.about-context-section {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+.about-context-section > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.about-context-section .about-context-mark {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.5fr);
+  align-items: center;
+  justify-items: center;
+  gap: clamp(8px, 1.5vw, 20px);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: clamp(20px, 3vw, 40px);
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.about-context-section .about-context-mark span {
+  min-width: 0;
+  max-width: 100%;
+  font-size: clamp(1.4rem, 2.5vw, 2.6rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.about-context-section .about-context-mark b {
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  font-weight: 400;
+  line-height: 1;
+  color: #985326;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .about-context-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .about-context-section .about-context-mark {
+    max-width: 100%;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .about-context-section .about-context-mark {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 30px 20px;
+  }
+
+  .about-context-section .about-context-mark span {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+  }
+
+  .about-context-section .about-context-mark b {
+    transform: rotate(90deg);
+  }
+}

@@ -1,5 +1,5 @@
 import { aboutContent } from '../data/aboutContent.js'
-
+import '../styles/about-context-fix.css'
 export default function About() {
   const {
     portrait,
@@ -214,11 +214,13 @@ export default function About() {
           <h2>Follow the scholarship</h2>
         </div>
         <div className="about-pathway-links">
-          <a href="#research">Research <span>→</span></a>
-          <a href="#publications">Publications <span>→</span></a>
-          <a href="#impact">Research impact <span>→</span></a>
-          <a href="#cv">Academic CV <span>→</span></a>
-        </div>
+  <a href="#research">Research <span>→</span></a>
+  <a href="#publications">Publications <span>→</span></a>
+  <a href="#impact">Research impact <span>→</span></a>
+  <a href="#cv">Academic CV <span>→</span></a>
+  <a href="#creative-works">Creative Works <span>→</span></a>
+  <a href="#blog">Blog &amp; Media <span>→</span></a>
+</div>
       </section>
     </>
   )

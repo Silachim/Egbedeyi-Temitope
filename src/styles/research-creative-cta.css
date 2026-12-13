@@ -1,0 +1,6 @@
+.research-page .research-creative-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: 40px; padding: clamp(20px, 4vw, 36px); border: 1px solid var(--r-line, #dfd5ca); }
+.research-page .research-creative-cta > div { flex: 1 1 320px; min-width: 0; }
+.research-page .research-creative-cta h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); overflow-wrap: normal; }
+.research-page .research-creative-cta p:last-child { margin-bottom: 0; max-width: 680px; }
+.research-page .research-creative-cta a { max-width: 100%; white-space: normal; }
+.research-page .research-creative-cta a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }

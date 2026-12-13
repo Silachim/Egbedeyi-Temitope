@@ -6,6 +6,7 @@ import {
 } from '../data/taxonomyRouting.js'
 import '../styles/research-page.css'
 import '../styles/taxonomy-interactions.css'
+import '../styles/research-creative-cta.css'
 
 const Arrow = () => <span aria-hidden="true">→</span>
 
@@ -433,9 +434,10 @@ export default function Research() {
             </div>
 
             <p>
-              Selected digital tools extend ideas from
-              research into accessible experiences for
-              learners, educators, and wider communities.
+              These selected applications connect my interests in
+              multiplicative reasoning, culture, and place-based
+              learning with digital experiences for learners and
+              wider communities.
             </p>
           </div>
 
@@ -480,6 +482,17 @@ export default function Research() {
               No research application matches this topic yet.
             </p>
           )}
+
+          <aside className="research-creative-cta" aria-labelledby="research-creative-title">
+            <div>
+              <p className="research-kicker">FROM RESEARCH TO INNOVATION</p>
+              <h3 id="research-creative-title">Beyond the research classroom</h3>
+              <p>Explore my broader portfolio of digital innovations spanning educational technology, research intelligence, civic education, digital productivity, and community engagement.</p>
+            </div>
+            <a className="research-btn research-btn-dark" href="/#creative-works">
+              Explore Creative Works <Arrow />
+            </a>
+          </aside>
         </div>
       </section>
 

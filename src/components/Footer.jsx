@@ -8,6 +8,7 @@ const exploreLinks = [
   { label: 'Publications', href: '#publications' },
   { label: 'Impact', href: '#impact' },
   { label: 'CV & Service', href: '#cv' },
+   { label: 'Creative Works', href: '#creative-works' },
   { label: 'Blog & Media', href: '#blog' },
   { label: 'Contact', href: '#contact' },
 ]

@@ -30,6 +30,9 @@ const ResearchImpact = lazy(() =>
 const BlogPost = lazy(() =>
   import('./pages/BlogPost.jsx')
 )
+const CreativeWorks = lazy(() =>
+  import('./pages/CreativeWorks.jsx')
+)
 const Contact = lazy(() =>
   import('./pages/Contact.jsx')
 )
@@ -40,6 +43,7 @@ const routes = {
   research: Research,
   publications: Publications,
   cv: CV,
+  'creative-works': CreativeWorks,
   blog: Media,
   impact: ResearchImpact,
   contact: Contact,
